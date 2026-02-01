@@ -1,7 +1,14 @@
-import TestBox from "@/components/ui/TestBox";
+import { View, Text } from 'react-native';
+import React from 'react';
+import { Redirect } from 'expo-router';
 
-export default function Index() {
-  return (
-    <TestBox />
+const Index = () => {
+  const isAuthenticate = false;
+  return isAuthenticate ? (
+    <Redirect href={'/(tabs)/dashboard'} />
+  ) : (
+    <Redirect href={'/(auth)/login'} />
   );
-}
+};
+
+export default Index;
